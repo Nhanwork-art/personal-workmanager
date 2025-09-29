@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Danh sách sản phẩm{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4 text-primary">📦 Danh sách sản phẩm</h2>
+
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="no-image">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted">{{ product.description|truncatewords:15 }}</p>
+                    <a href="{% url 'core:product_detail' code=product.code %}" class="btn btn-primary btn-sm">
+                        Chi tiết
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Chưa có sản phẩm nào.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

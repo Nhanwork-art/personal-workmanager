@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4 text-primary fw-bold">🔦 {{ product.name }}</h2>
+
+    <div class="row">
+        <!-- Hình sản phẩm -->
+        <div class="col-md-5">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ product.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/400x300?text=No+Image" 
+                     class="img-fluid rounded shadow-sm" alt="No image">
+            {% endif %}
+        </div>
+
+        <!-- Thông tin chi tiết -->
+        <div class="col-md-7">
+            <h4>Mã sản phẩm: <span class="text-dark">{{ product.code }}</span></h4>
+            <p class="mt-3">{{ product.description|linebreaks }}</p>
+
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><strong>Ngày tạo:</strong> {{ product.created_at|date:"d/m/Y H:i" }}</li>
+                <li class="list-group-item"><strong>Người quản lý:</strong> {{ product.owner.username }}</li>
+            </ul>
+
+            <a href="{% url 'core:dashboard' %}" class="btn btn-secondary">⬅ Quay lại Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
